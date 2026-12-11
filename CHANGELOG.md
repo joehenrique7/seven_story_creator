@@ -1,3 +1,17 @@
+## 0.1.24
+
+* Correção do crash `PlatformException(FLASH_UNSUPPORTED, can't set flash for portrait mode)` no iOS (Crashlytics, issue `02936ace`). Ao virar para a câmera frontal com o flash ligado, o `switchCameraSensor` repassava o modo de flash à frontal, que não tem flash. A frontal agora entra com `FlashMode.none`, o ciclo do flash não é aplicado nela, e as falhas da troca de câmera e do flash deixaram de derrubar o app.
+
+## 0.1.23
+
+* O canvas do editor passou a ser um quadro fixo 9:16 encostado no topo, em vez da tela inteira. Uma imagem 1080×1920 aparece inteira, sem cortar as laterais em telas mais altas que 9:16.
+* A foto exportada sai sempre em 1080×1920: o `pixelRatio` da captura é calculado a partir da largura do quadro, no lugar do valor fixo 2.5.
+
+## 0.1.22
+
+* Correção do crash `type 'StoryMedia' is not a subtype of type 'File?' of 'result'` (Crashlytics, issue `eeebe7de`). A captura é assíncrona: um segundo toque no botão resolvia depois que o primeiro já havia fechado a `StoryCapturePage`, e o `pop` caía na rota seguinte — a do editor, tipada `File?`.
+* `StoryCapturePage` só devolve o resultado enquanto ainda é a rota do topo (`ModalRoute.isCurrent`) e uma única vez por sessão de captura. Vale também para os dois retornos vindos da galeria (com e sem corte).
+
 ## 0.1.19
 
 * A galeria do story deixou de mostrar só o álbum "Recentes". O `GalleryService.fetchAlbums()` não usa mais `onlyAll: true` — devolve todos os álbuns e coleções do aparelho, com "Recentes" sempre em primeiro.
